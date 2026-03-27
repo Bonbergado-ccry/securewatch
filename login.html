@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureWatch Login</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+
+body {
+    margin:0;
+    font-family:Poppins, Arial;
+    background:#e5e7eb;
+}
+
+/* Wrapper */
+.wrapper {
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Container */
+.container {
+    width:720px;
+    display:flex;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* LEFT (BLACK) */
+.col-left {
+    width:50%;
+    background:#0f172a; /* black/navy */
+    color:white;
+    padding:50px 40px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.col-left h2 {
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.col-left p {
+    margin-bottom:20px;
+    color:#cbd5f5;
+}
+
+/* Button */
+.col-left .btn {
+    padding:10px 20px;
+    border:1px solid white;
+    border-radius:30px;
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.col-left .btn:hover {
+    background:white;
+    color:#0f172a;
+}
+
+/* RIGHT (WHITE) */
+.col-right {
+    width:50%;
+    background:white;
+    padding:50px 40px;
+}
+
+/* Login Form */
+.login-form h2 {
+    margin-bottom:20px;
+    color:#1e293b;
+}
+
+/* INPUT */
+input {
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:25px;
+    border:1px solid #ccc;
+    outline:none;
+}
+
+input:focus {
+    border-color:#0f172a;
+}
+
+/* BUTTON */
+button {
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:25px;
+    border:none;
+    background:#0f172a;
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover {
+    background:#020617;
+}
+
+/* LINK */
+a {
+    display:block;
+    margin-top:10px;
+    font-size:14px;
+    color:#0f172a;
+    text-decoration:none;
+}
+
+/* Responsive */
+@media(max-width:700px){
+    .container {
+        flex-direction:column;
+        width:90%;
+    }
+
+    .col-left, .col-right {
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+<div class="container">
+
+    <!-- LEFT -->
+    <div class="col-left">
+        <h2>SecureWatch</h2>
+        <p>AI CCTV Monitoring System with Smart Alerts</p>
+        <a href="register.html" class="btn">Create Account</a>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col-right">
+        <div class="login-form">
+            <h2>Login</h2>
+
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+
+            <button onclick="login()">Sign In</button>
+
+            <a href="#">Forgot password?</a>
+        </div>
+    </div>
+
+</div>
+</div>
+
+<script>
+    // DEFAULT ACCOUNTS
+    const defaultUsers = [
+        { username: "Admin", password: "12345" },
+        { username: "Leonard", password: "a12345" },
+        { username: "MDRRMO", password: "bato" }
+    ];
+    
+    // AUTO LOGIN
+    if(localStorage.getItem("loggedIn") === "true"){
+        window.location.href = "dashboard.html";
+    }
+    
+    function login(){
+        let user = document.getElementById("username").value;
+        let pass = document.getElementById("password").value;
+    
+        // CHECK IF USER EXISTS
+        const foundUser = defaultUsers.find(u => u.username === user && u.password === pass);
+    
+        if(foundUser){
+            localStorage.setItem("loggedIn", "true");
+            localStorage.setItem("user", user);
+            window.location.href = "dashboard.html";
+        } else {
+            alert("Invalid Login");
+        }
+    }
+    </script>
+
+</body>
+</html>
